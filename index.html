@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoyalVogue Market — Zero-Fee Luxury Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Royal Navigation -->
+  <header class="royal-header">
+    <div class="container nav-wrap">
+      <a href="#marketplace" class="brand" data-nav="marketplace">
+        <span class="crown-emblem">♛</span>
+        <div>
+          <span class="brand-title">RoyalVogue</span>
+          <span class="brand-sub">0% Fee Sovereign Market</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-nav="marketplace">Marketplace</button>
+        <button class="nav-btn" data-nav="community">Royal Ratings</button>
+        <button class="nav-btn hidden" id="navSellerStudio" data-nav="seller-studio">Merchant & AI Studio</button>
+        <button class="nav-btn" id="navProfile" data-nav="profile">Profile</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-pill" id="openCartBtn" title="Shopping Bag">
+          <span>Bag</span>
+          <span class="badge-gold" id="cartCount">0</span>
+        </button>
+        <div id="authHeaderSlot">
+          <button class="btn btn-gold btn-sm" id="openAuthBtn">Sign In / Join</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="zero-fee-ribbon">✦ SELL FREE FOREVER • 0% COMMISSION • 0% LISTING FEE ✦</div>
+        <h1>Where Artisans &amp; Merchants Reign Without Fees</h1>
+        <p>
+          A sovereign marketplace crafted for distinguished buyers and independent business owners.
+          List unlimited products at <strong>0% platform fee</strong>, verify customer ratings, and grow with built-in AI marketing tools.
+        </p>
+        <div class="hero-cta-row">
+          <button class="btn btn-gold" data-nav="marketplace">Explore Royal Catalog</button>
+          <button class="btn btn-outline-light" id="heroSellerCta">Open Free Merchant Store</button>
+        </div>
+      </div>
+      <div class="hero-card royal-frame">
+        <div class="hero-stat-grid">
+          <div class="stat-box">
+            <span class="stat-num" id="heroStatProducts">0</span>
+            <span class="stat-label">Curated Treasures</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">0%</span>
+            <span class="stat-label">Merchant Commission</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="heroStatSiteRating">5.0 ★</span>
+            <span class="stat-label">Platform Trust Score</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="heroStatReviews">0</span>
+            <span class="stat-label">Verified Voices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Views -->
+  <main class="container main-stage">
+    <!-- VIEW 1: MARKETPLACE -->
+    <section id="view-marketplace" class="view-section active">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Sovereign Collection</span>
+          <h2>Curated Marketplace</h2>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="searchInput" class="input-royal" placeholder="Search jewelry, attire, decor, scents..." />
+          <select id="categoryFilter" class="input-royal">
+            <option value="All">All Categories</option>
+            <option value="Jewelry & Timepieces">Jewelry &amp; Timepieces</option>
+            <option value="Royal Attire">Royal Attire</option>
+            <option value="Home & Decor">Home &amp; Decor</option>
+            <option value="Artisanal Scents">Artisanal Scents</option>
+            <option value="Gourmet & Tea">Gourmet &amp; Tea</option>
+          </select>
+          <select id="sortFilter" class="input-royal">
+            <option value="featured">Sort: Featured</option>
+            <option value="rating">Highest Rated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <!-- VIEW 2: PROFILE (ROLE-AWARE: CUSTOMER VS BUSINESSMAN) -->
+    <section id="view-profile" class="view-section hidden">
+      <div id="profileContainer"></div>
+    </section>
+
+    <!-- VIEW 3: MERCHANT & SMART MARKETING STUDIO (BUSINESSMAN) -->
+    <section id="view-seller-studio" class="view-section hidden">
+      <div id="sellerStudioContainer"></div>
+    </section>
+
+    <!-- VIEW 4: ROYAL COMMUNITY RATINGS (BUYER + BUSINESSMAN SITE RATINGS) -->
+    <section id="view-community" class="view-section hidden">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Dual-Role Transparency</span>
+          <h2>Royal Community Platform Ratings</h2>
+          <p class="muted-text">Both Customers and Businessmen rate RoyalVogue Market openly.</p>
+        </div>
+      </div>
+
+      <div class="community-layout">
+        <div class="royal-card score-summary-card">
+          <h3>Overall Platform Score</h3>
+          <div class="big-score" id="siteOverallScore">5.0</div>
+          <div class="gold-stars" id="siteOverallStars">★★★★★</div>
+          <p class="muted-text" id="siteTotalCount">Based on 0 reviews</p>
+          <div class="role-split-bars">
+            <div class="split-row">
+              <span>Customer Score</span>
+              <strong id="buyerAvgScore">—</strong>
+            </div>
+            <div class="split-row">
+              <span>Businessman Score</span>
+              <strong id="sellerAvgScore">—</strong>
+            </div>
+          </div>
+          <hr class="royal-divider" />
+          <h4>Rate This Website</h4>
+          <form id="siteRatingForm" class="stack-form">
+            <label class="field-label">Your Rating (1–5 Stars)</label>
+            <select id="siteRatingStars" class="input-royal" required>
+              <option value="5">★★★★★ (5 - Royal Excellence)</option>
+              <option value="4">★★★★☆ (4 - Very Refined)</option>
+              <option value="3">★★★☆☆ (3 - Good)</option>
+              <option value="2">★★☆☆☆ (2 - Needs Polish)</option>
+              <option value="1">★☆☆☆☆ (1 - Poor)</option>
+            </select>
+            <label class="field-label">Platform Feedback</label>
+            <textarea id="siteRatingComment" class="input-royal" rows="3" placeholder="Share your experience buying or selling fee-free on RoyalVogue..." required></textarea>
+            <button type="submit" class="btn btn-gold">Submit Website Rating</button>
+          </form>
+        </div>
+
+        <div class="royal-card">
+          <div class="filter-pills">
+            <button class="pill-btn active" data-site-filter="All">All Voices</button>
+            <button class="pill-btn" data-site-filter="Customer">Customers</button>
+            <button class="pill-btn" data-site-filter="Businessman">Businessmen</button>
+          </div>
+          <div id="siteReviewsList" class="reviews-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: AUTHENTICATION (LOGIN / REGISTER / FORGOT PASSWORD) -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-box royal-frame">
+      <button class="modal-close" data-close="authModal">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button class="auth-tab" data-auth-mode="register">Create Account</button>
+        <button class="auth-tab" data-auth-mode="forgot">Reset Password</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="stack-form">
+        <h3>Welcome Back to the Court</h3>
+        <label class="field-label">Email Address</label>
+        <input type="email" id="loginEmail" class="input-royal" placeholder="you@royalvogue.com" required />
+
+        <label class="field-label">Password</label>
+        <div class="password-wrap">
+          <input type="password" id="loginPassword" class="input-royal" placeholder="••••••••" required />
+          <button type="button" class="toggle-pass" data-target="loginPassword">Show</button>
+        </div>
+        <button type="submit" class="btn btn-gold full-width">Sign In</button>
+
+        <div class="demo-accounts">
+          <span>Quick Demo Login:</span>
+          <button type="button" class="btn-link" id="demoCustomerBtn">Customer Demo</button>
+          <span>•</span>
+          <button type="button" class="btn-link" id="demoSellerBtn">Businessman Demo</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="stack-form hidden">
+        <h3>Claim Your Royal Title</h3>
+        <label class="field-label">Select Account Role</label>
+        <div class="role-selector">
+          <label class="role-option">
+            <input type="radio" name="regRole" value="Customer" checked />
+            <div>
+              <strong>Customer (Buyer)</strong>
+              <small>Shop luxury items, wishlist &amp; rate products</small>
+            </div>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="regRole" value="Businessman" />
+            <div>
+              <strong>Businessman (Seller)</strong>
+              <small>Sell products 100% free &amp; use AI Marketing</small>
+            </div>
+          </label>
+        </div>
+
+        <label class="field-label">Full Name</label>
+        <input type="text" id="regName" class="input-royal" placeholder="e.g., Aarav Singhania" required />
+
+        <div id="businessFieldsWrap" class="stack-form hidden">
+          <label class="field-label">Brand / Storefront Name</label>
+          <input type="text" id="regBrand" class="input-royal" placeholder="e.g., Imperial Silk & Brass" />
+          <label class="field-label">Storefront Bio</label>
+          <input type="text" id="regBio" class="input-royal" placeholder="Handcrafted heritage goods from artisans" />
+        </div>
+
+        <label class="field-label">Email Address</label>
+        <input type="email" id="regEmail" class="input-royal" placeholder="name@domain.com" required />
+
+        <label class="field-label">Password (min 6 chars)</label>
+        <div class="password-wrap">
+          <input type="password" id="regPassword" class="input-royal" minlength="6" placeholder="Create password" required />
+          <button type="button" class="toggle-pass" data-target="regPassword">Show</button>
+        </div>
+
+        <button type="submit" class="btn btn-gold full-width">Register Account</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgotForm" class="stack-form hidden">
+        <h3>Recover Royal Access</h3>
+        <p class="muted-text">Enter your registered email to reset your password immediately.</p>
+        <label class="field-label">Registered Email</label>
+        <input type="email" id="forgotEmail" class="input-royal" required />
+        <label class="field-label">New Password</label>
+        <div class="password-wrap">
+          <input type="password" id="forgotNewPass" class="input-royal" minlength="6" required />
+          <button type="button" class="toggle-pass" data-target="forgotNewPass">Show</button>
+        </div>
+        <button type="submit" class="btn btn-gold full-width">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PRODUCT DETAILS & CUSTOMER REVIEWS -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-box modal-lg royal-frame">
+      <button class="modal-close" data-close="productModal">&times;</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOPPING BAG & CHECKOUT -->
+  <div class="modal-backdrop hidden" id="cartModal">
+    <div class="modal-box royal-frame">
+      <button class="modal-close" data-close="cartModal">&times;</button>
+      <h3>Your Royal Shopping Bag</h3>
+      <div id="cartItemsContainer" class="cart-list"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total Amount</span>
+          <strong id="cartTotalAmount">$0.00</strong>
+        </div>
+        <p class="zero-fee-note">✦ 0% Platform surcharge — 100% goes directly to the merchant.</p>
+        <button class="btn btn-gold full-width" id="checkoutBtn">Complete Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="royal-footer">
+    <div class="container footer-flex">
+      <span>♛ <strong>RoyalVogue Market</strong> — Sovereign Zero-Fee Commerce</span>
+      <span>Built for Independent Businessmen &amp; Discerning Customers</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
